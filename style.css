@@ -1,46 +1,138 @@
+:root {
+    /* Base Colors */
+    --bg-primary: #1a1a1a;
+    --bg-secondary: #222222;
+    --bg-tertiary: #2a2a2a;
+    --bg-hover: #333333;
+
+    /* Text Colors */
+    --text-primary: #e8e8e8;
+    --text-secondary: #c8c8c8;
+    --text-muted: #999999;
+    --text-dim: #777777;
+    --text-footer: #555555;
+
+    /* Accent Colors */
+    --accent-primary: #d4a574;
+    --accent-hover: #e8b88a;
+    --accent-subtle: rgba(212, 165, 116, 0.15);
+
+    /* Border Colors */
+    --border-primary: #2a2a2a;
+    --border-secondary: #333333;
+    --border-accent: #d4a574;
+
+    /* Shadow */
+    --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.5);
+
+    /* Profile Image Placeholder */
+    --profile-placeholder: #2a2a2a;
+
+    /* Animations */
+    --transition-fast: 0.15s ease;
+    --transition-normal: 0.2s ease;
+    --transition-slow: 0.3s ease;
+}
+
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
-    background-color: #1a1a1a;
-    color: #c8c8c8;
+    background-color: var(--bg-primary);
+    color: var(--text-secondary);
     font-family: "Segoe UI", Arial, sans-serif;
     line-height: 1.6;
 }
 
-.container {
-    max-width: 700px;
-    margin: 0 auto;
-    padding: 40px 30px;
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(circle at 50% 15%, rgba(212, 165, 116, 0.07), transparent 55%);
+    animation: bgGlow 10s ease-in-out infinite;
 }
 
-/* Navigation */
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 50px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 60px;
+}
+
+nav,
+#about,
+#education,
+#contact,
+footer {
+    grid-column: 1 / -1;
+}
+
+#hobbies { grid-column: 1; }
+#skills  { grid-column: 2; }
+
+section {
+    scroll-margin-top: 20px;
+}
+
 nav ul {
     list-style: none;
     display: flex;
     gap: 30px;
     justify-content: center;
     padding-bottom: 40px;
-    border-bottom: 1px solid #2a2a2a;
+    border-bottom: 1px solid var(--border-primary);
     margin-bottom: 50px;
+    flex-wrap: wrap;
 }
 
 nav ul li a {
-    color: #888888;
+    color: var(--text-muted);
     text-decoration: none;
     font-size: 14px;
     letter-spacing: 1px;
     text-transform: uppercase;
+    transition: color var(--transition-fast);
+    position: relative;
+    padding: 4px 0;
+}
+
+nav ul li a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: var(--accent-primary);
+    transform: translateX(-50%);
+    transition: width var(--transition-normal);
 }
 
 nav ul li a:hover {
-    color: #d4a574;
+    color: var(--accent-primary);
 }
 
-/* About Section */
+nav ul li a:hover::after {
+    width: 100%;
+}
+
+/* ============================================
+   ABOUT SECTION
+   ============================================ */
+
 #about {
     text-align: center;
     margin-bottom: 60px;
@@ -50,18 +142,21 @@ nav ul li a:hover {
     width: 120px;
     height: 120px;
     border-radius: 50%;
-    background-color: #2a2a2a;
+    background-color: var(--profile-placeholder);
     margin: 0 auto 20px;
-}
-
-.profile-image {
-    background-image: url('profile-image.png'); /* Replace with your profile image path */
+    background-image: url('profile-image.png');
     background-size: cover;
     background-position: center;
+    border: 3px solid var(--border-primary);
+    transition: border-color var(--transition-normal);
+}
+
+.profile-image:hover {
+    border-color: var(--accent-primary);
 }
 
 h1 {
-    color: #e8e8e8;
+    color: var(--text-primary);
     font-size: 32px;
     font-weight: 300;
     letter-spacing: 2px;
@@ -69,7 +164,7 @@ h1 {
 }
 
 .tagline {
-    color: #d4a574;
+    color: var(--accent-primary);
     font-size: 14px;
     letter-spacing: 1.5px;
     text-transform: uppercase;
@@ -85,58 +180,91 @@ h1 {
 #hobbies h2,
 #skills h2,
 #contact h2 {
-    color: #e8e8e8;
+    color: var(--text-primary);
     font-size: 18px;
     font-weight: 400;
     letter-spacing: 2px;
     text-transform: uppercase;
     margin-bottom: 20px;
     padding-bottom: 10px;
-    border-bottom: 1px solid #2a2a2a;
+    border-bottom: 1px solid var(--border-primary);
+    transition: border-color var(--transition-normal);
+}
+
+.about-text h2::after,
+#education h2::after,
+#hobbies h2::after,
+#skills h2::after,
+#contact h2::after {
+    content: '';
+    display: block;
+    width: 50px;
+    height: 2px;
+    margin-top: 10px;
+    background: var(--accent-primary);
+    transform-origin: left;
+    animation: growLine 0.5s ease backwards;
+}
+
+.about-text:hover h2,
+#education:hover h2,
+#hobbies:hover h2,
+#skills:hover h2,
+#contact:hover h2 {
+    border-bottom-color: var(--accent-primary);
 }
 
 .about-text p {
-    color: #999999;
+    color: var(--text-muted);
     font-size: 15px;
+    line-height: 1.8;
 }
 
-/* Education Section */
+/* ============================================
+   EDUCATION SECTION
+   ============================================ */
+
 #education {
     margin-bottom: 60px;
 }
 
 .card {
-    background-color: #222222;
+    background-color: var(--bg-secondary);
     padding: 25px;
-    border-radius: 6px;
-    border-left: 3px solid #d4a574;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border-radius: 10px;
+    border-left: 3px solid var(--accent-primary);
+    position: relative;
+    overflow: hidden;
 }
 
 .card:hover {
     transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    box-shadow: var(--shadow-md);
+    border-left-color: var(--accent-hover);
 }
 
 .card h3 {
-    color: #e8e8e8;
+    color: var(--text-primary);
     font-size: 16px;
     font-weight: 400;
     margin-bottom: 5px;
 }
 
 .card .school {
-    color: #d4a574;
+    color: var(--accent-primary);
     font-size: 14px;
     margin-bottom: 5px;
 }
 
 .card .year {
-    color: #777777;
+    color: var(--text-dim);
     font-size: 13px;
 }
 
-/* Hobbies Section */
+/* ============================================
+   HOBBIES SECTION
+   ============================================ */
+
 #hobbies {
     margin-bottom: 60px;
 }
@@ -148,22 +276,25 @@ h1 {
 }
 
 .hobby {
-    background-color: #222222;
-    color: #c8c8c8;
+    background-color: var(--bg-secondary);
+    color: var(--text-secondary);
     padding: 8px 20px;
     border-radius: 20px;
     font-size: 13px;
-    border: 1px solid #333333;
-    transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+    border: 1px solid var(--border-secondary);
 }
 
 .hobby:hover {
     transform: translateY(-1px);
-    background-color: #2a2a2a;
-    border-color: #d4a574;
+    background-color: var(--bg-hover);
+    border-color: var(--accent-primary);
+    box-shadow: var(--shadow-sm);
 }
 
-/* Skills Section */
+/* ============================================
+   SKILLS SECTION
+   ============================================ */
+
 #skills {
     margin-bottom: 60px;
 }
@@ -175,49 +306,57 @@ h1 {
 }
 
 .skill {
-    background-color: #222222;
-    color: #c8c8c8;
+    background-color: var(--bg-secondary);
+    color: var(--text-secondary);
     padding: 8px 20px;
     border-radius: 20px;
     font-size: 13px;
-    border: 1px solid #333333;
-    transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+    border: 1px solid var(--border-secondary);
 }
 
 .skill:hover {
     transform: translateY(-1px);
-    background-color: #2a2a2a;
-    border-color: #d4a574;
+    background-color: var(--bg-hover);
+    border-color: var(--accent-primary);
+    box-shadow: var(--shadow-sm);
 }
 
-/* Contact Section */
+/* ============================================
+   CONTACT SECTION
+   ============================================ */
+
 #contact {
     margin-bottom: 60px;
 }
 
 #contact p {
-    color: #999999;
+    color: var(--text-muted);
     font-size: 14px;
     margin-bottom: 10px;
 }
 
 #contact a {
-    color: #d4a574;
+    color: var(--accent-primary);
     text-decoration: none;
+    transition: color var(--transition-fast);
 }
 
 #contact a:hover {
+    color: var(--accent-hover);
     text-decoration: underline;
 }
 
-/* Footer */
+/* ============================================
+   FOOTER
+   ============================================ */
+
 footer {
     text-align: center;
     padding-top: 30px;
-    border-top: 1px solid #2a2a2a;
+    border-top: 1px solid var(--border-primary);
 }
 
 footer p {
-    color: #555555;
+    color: var(--text-footer);
     font-size: 12px;
 }
